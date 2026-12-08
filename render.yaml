@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: premium-hosting-bot
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_ID
+        value: "5285076757"
+      - key: ADMIN_ID
+        value: "8693749085"
+      - key: UPDATE_CHANNEL
+        value: "https://t.me/reveriedev"
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: DATA_DIR
+        value: /var/data
+    disk:
+      name: premium-hosting-bot-data
+      mountPath: /var/data
+      sizeGB: 1
